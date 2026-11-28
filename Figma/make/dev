@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+rm -rf .figma/make/dev-dist
+mkdir -p .figma/make/dev-dist
+cp -R frontend/. .figma/make/dev-dist/
+if [[ -d css ]]; then
+  cp -R css .figma/make/dev-dist/css
+fi
+
+exec python3 -m http.server "$PORT" --bind 0.0.0.0 --directory .figma/make/dev-dist
